@@ -1,0 +1,6 @@
+@BookList.Api_HostAddress = http://localhost:5178
+
+GET {{BookList.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

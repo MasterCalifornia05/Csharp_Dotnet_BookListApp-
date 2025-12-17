@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="BookList.App.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:BookList.App.Pages"
+    Title="Book List"
+    BackgroundColor="#FFFFFF"
+    ForegroundColor="Black"
+    FlyoutBackgroundColor="#FFFFFF"
+    TitleColor="Black"
+    FlyoutBehavior="Flyout">
+
+
+    <FlyoutItem Title="Books"
+                Route="BooksPage">
+        <ShellContent Title="Books"
+                      ContentTemplate="{DataTemplate local:BooksPage}"/>
+    </FlyoutItem>
+    <FlyoutItem Title="My Collection"
+                Route="MyCollectionPage">
+        <ShellContent Title="My Collection"
+                      Route="MyCollectionPage"
+                      ContentTemplate="{DataTemplate local:MyCollectionPage}"/>
+    </FlyoutItem>
+
+
+    <ShellContent
+        Title="Add Book"
+        Route="addbook"
+        ContentTemplate="{DataTemplate local:AddBookPage}"/>
+    <ShellContent
+        Title="Edit Book"
+        Route="bookdetail"
+        ContentTemplate="{DataTemplate local:BookDetailPage}"/>
+
+</Shell>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BookList.App.Pages.AddBookPage"
+             Title="Add Book"
+             BackgroundColor="#FFFFFF">
+
+    <Grid RowDefinitions="Auto,*,Auto"
+          Padding="0">
+        <VerticalStackLayout Grid.Row="0"
+                             Padding="16"
+                             Spacing="8"
+                             BackgroundColor="White">
+            <Label Text="Add New Book"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="#111"/>
+            <BoxView HeightRequest="1"
+                     Color="#EFEFEF"/>
+        </VerticalStackLayout>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16"
+                                 Spacing="12">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Title *"
+                           FontAttributes="Bold"
+                           FontSize="14"
+                           TextColor="#111"/>
+                    <Entry x:Name="TitleEntry"
+                           TextColor="#000000"
+                           Placeholder="Enter book title"
+                           PlaceholderColor="#555"
+                           FontSize="16"
+                           BackgroundColor="#F5F5F5"
+                           HeightRequest="40"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Author *"
+                           FontAttributes="Bold"
+                           FontSize="14"
+                           TextColor="#111"/>
+                    <Entry x:Name="AuthorEntry"
+                           TextColor="#000000"
+                           Placeholder="Enter author name"
+                           PlaceholderColor="#555"
+                           FontSize="16"
+                           BackgroundColor="#F5F5F5"
+                           HeightRequest="40"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Status"
+                           FontAttributes="Bold"
+                           FontSize="14"
+                           TextColor="#111"/>
+                    <Picker x:Name="StatusPicker"
+                            TextColor="#000000"
+                            Title="Select status"
+                            BackgroundColor="#F5F5F5"
+                            HeightRequest="40">
+                        <Picker.Items>
+                            <x:String>To Read</x:String>
+                            <x:String>Reading</x:String>
+                            <x:String>Finished</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Rating (1-5)"
+                           FontAttributes="Bold"
+                           FontSize="14"
+                           TextColor="#111"/>
+                    <Picker x:Name="RatingPicker"
+                            TextColor="#000000"
+                            Title="Select rating"
+                            BackgroundColor="#F5F5F5"
+                            HeightRequest="40">
+                        <Picker.Items>
+                            <x:String>1</x:String>
+                            <x:String>2</x:String>
+                            <x:String>3</x:String>
+                            <x:String>4</x:String>
+                            <x:String>5</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Notes"
+                           FontAttributes="Bold"
+                           FontSize="14"
+                           TextColor="#111"/>
+                    <Editor x:Name="NotesEditor"
+                            TextColor="#000000"
+                            Placeholder="Add your notes..."
+                            PlaceholderColor="#555"
+                            FontSize="14"
+                            BackgroundColor="#F5F5F5"
+                            HeightRequest="100"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="8"
+                                     Margin="0,16,0,0">
+                    <Label Text="* Required fields"
+                           FontSize="12"
+                           TextColor="#666"/>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <VerticalStackLayout Grid.Row="2"
+                             Padding="16"
+                             Spacing="8"
+                             BackgroundColor="White">
+            <BoxView HeightRequest="1"
+                     Color="#EFEFEF"/>
+            <HorizontalStackLayout Spacing="8">
+                <Button x:Name="CancelButton"
+                        Text="Cancel"
+                        Clicked="OnCancelClicked"
+                        BackgroundColor="#D0D0D0"
+                        TextColor="#111"
+                        HorizontalOptions="FillAndExpand"
+                        FontSize="16"/>
+                <Button x:Name="SaveButton"
+                        Text="Save Book"
+                        Clicked="OnSaveClicked"
+                        BackgroundColor="#005BBB"
+                        TextColor="#FFFFFF"
+                        HorizontalOptions="FillAndExpand"
+                        FontSize="16"
+                        FontAttributes="Bold"/>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

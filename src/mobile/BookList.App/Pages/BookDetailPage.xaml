@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BookList.App.Pages.BookDetailPage"
+             Title="Edit Book"
+             BackgroundColor="#FFFFFF">
+
+        <Grid RowDefinitions="Auto,*,Auto"
+              Padding="0">
+                <VerticalStackLayout Grid.Row="0"
+                                     Padding="16"
+                                     BackgroundColor="White"
+                                     Spacing="8">
+                        <Label Text="Book Details"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="#111"/>
+                        <BoxView HeightRequest="1"
+                                 Color="#EFEFEF"/>
+                </VerticalStackLayout>
+
+                <ScrollView Grid.Row="1">
+                        <VerticalStackLayout Padding="16"
+                                             Spacing="12">
+                                <VerticalStackLayout Spacing="4">
+                                        <Label Text="Title"
+                                               FontAttributes="Bold"
+                                               FontSize="14"
+                                               TextColor="#111"/>
+                                        <Entry Placeholder="Enter book title"
+                                               Text="{Binding Book.Title}"
+                                               TextColor="#000000"
+                                               PlaceholderColor="#555"
+                                               FontSize="16"
+                                               BackgroundColor="#F5F5F5"
+                                               HeightRequest="40"/>
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Spacing="4">
+                                        <Label Text="Author"
+                                               FontAttributes="Bold"
+                                               FontSize="14"
+                                               TextColor="#111"/>
+                                        <Entry Placeholder="Enter author name"
+                                               Text="{Binding Book.Author}"
+                                               TextColor="#000000"
+                                               PlaceholderColor="#555"
+                                               FontSize="16"
+                                               BackgroundColor="#F5F5F5"
+                                               HeightRequest="40"/>
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Spacing="4">
+                                        <Label Text="Status"
+                                               FontAttributes="Bold"
+                                               FontSize="14"
+                                               TextColor="#111"/>
+                                        <Picker x:Name="StatusPicker"
+                                                SelectedItem="{Binding Book.Status}"
+                                                TextColor="#000000"
+                                                BackgroundColor="#F5F5F5"
+                                                HeightRequest="40">
+                                                <Picker.Items>
+                                                        <x:String>To Read</x:String>
+                                                        <x:String>Reading</x:String>
+                                                        <x:String>Finished</x:String>
+                                                </Picker.Items>
+                                        </Picker>
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Spacing="4">
+                                        <Label Text="Rating (1-5)"
+                                               FontAttributes="Bold"
+                                               FontSize="14"
+                                               TextColor="#111"/>
+                                        <Entry Placeholder="e.g., 4.5"
+                                               Text="{Binding Book.Rating}"
+                                               TextColor="#000000"
+                                               PlaceholderColor="#555"
+                                               FontSize="16"
+                                               BackgroundColor="#F5F5F5"
+                                               HeightRequest="40"
+                                               Keyboard="Numeric"/>
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Spacing="4">
+                                        <Label Text="Notes"
+                                               FontAttributes="Bold"
+                                               FontSize="14"
+                                               TextColor="#111"/>
+                                        <Editor Placeholder="Add your notes..."
+                                                TextColor="#333"
+                                                Text="{Binding Book.Notes}"
+                                                PlaceholderColor="#555"
+                                                FontSize="14"
+                                                BackgroundColor="#F5F5F5"
+                                                HeightRequest="100"/>
+                                </VerticalStackLayout>
+                        </VerticalStackLayout>
+                </ScrollView>
+
+                <VerticalStackLayout Grid.Row="2"
+                                     Padding="16"
+                                     Spacing="8"
+                                     BackgroundColor="White">
+                        <BoxView HeightRequest="1"
+                                 Color="#EFEFEF"/>
+                        <HorizontalStackLayout Spacing="8">
+                                <Button Text="Cancel"
+                                        Clicked="OnCancelClicked"
+                                        BackgroundColor="#D0D0D0"
+                                        TextColor="#111"
+                                        CornerRadius="8"
+                                        HorizontalOptions="FillAndExpand"
+                                        Padding="12,8"/>
+                                <Button Text="Save"
+                                        Command="{Binding SaveCommand}"
+                                        BackgroundColor="#005BBB"
+                                        TextColor="#FFFFFF"
+                                        CornerRadius="8"
+                                        HorizontalOptions="FillAndExpand"
+                                        Padding="12,8"
+                                        FontAttributes="Bold"/>
+                        </HorizontalStackLayout>
+                        <Button Text="Delete"
+                                Clicked="OnDeleteClicked"
+                                BackgroundColor="#C62828"
+                                TextColor="#FFFFFF"
+                                CornerRadius="8"
+                                Padding="12,8"
+                                FontAttributes="Bold"/>
+                </VerticalStackLayout>
+        </Grid>
+</ContentPage>

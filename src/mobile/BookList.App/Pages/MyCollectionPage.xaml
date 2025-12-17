@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:BookList.App.Converters"
+             x:Class="BookList.App.Pages.MyCollectionPage"
+             Title="My Collection"
+             BackgroundColor="#FFFFFF">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <local:RatingToStarsConverter x:Key="RatingToStars"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*"
+          Padding="0">
+        <VerticalStackLayout Grid.Row="0"
+                             Padding="16"
+                             BackgroundColor="#F5F5F5"
+                             Spacing="12">
+            <Label Text="My Collection"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#005BBB"/>
+            <Entry x:Name="SearchEntry"
+                   Placeholder="🔍 Search your books..."
+                   Text="{Binding Query}"
+                   TextColor="#000000"
+                   PlaceholderColor="#999"
+                   FontSize="14"
+                   BackgroundColor="White"
+                   HeightRequest="45"/>
+
+            <HorizontalStackLayout Spacing="8">
+                <Button Text="All"
+                        Clicked="OnFilterClicked"
+                        CommandParameter="All"
+                        BackgroundColor="#005BBB"
+                        TextColor="#FFFFFF"
+                        CornerRadius="20"
+                        Padding="12,6"
+                        FontSize="13"
+                        FontAttributes="Bold"/>
+                <Button Text="To Read"
+                        Clicked="OnFilterClicked"
+                        CommandParameter="0"
+                        BackgroundColor="#E8E8E8"
+                        TextColor="#111"
+                        CornerRadius="20"
+                        Padding="12,6"
+                        FontSize="13"/>
+                <Button Text="Reading"
+                        Clicked="OnFilterClicked"
+                        CommandParameter="1"
+                        BackgroundColor="#E8E8E8"
+                        TextColor="#111"
+                        CornerRadius="20"
+                        Padding="12,6"
+                        FontSize="13"/>
+                <Button Text="Finished"
+                        Clicked="OnFilterClicked"
+                        CommandParameter="2"
+                        BackgroundColor="#E8E8E8"
+                        TextColor="#111"
+                        CornerRadius="20"
+                        Padding="12,6"
+                        FontSize="13"/>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Books}"
+                        SelectionMode="Single"
+                        SelectionChanged="OnBookSelected">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Padding="8,12"
+                                         Spacing="0">
+                        <Frame CornerRadius="16"
+                               HasShadow="True"
+                               BorderColor="#DDDDDD"
+                               BackgroundColor="White"
+                               Padding="16">
+                            <VerticalStackLayout Spacing="12">
+                                <HorizontalStackLayout Spacing="12"
+                                                       VerticalOptions="Start">
+                                    <VerticalStackLayout HorizontalOptions="FillAndExpand"
+                                                         Spacing="4">
+                                        <Label Text="{Binding Title}"
+                                               FontSize="17"
+                                               FontAttributes="Bold"
+                                               TextColor="#111111"
+                                               LineBreakMode="TailTruncation"/>
+                                        <Label Text="{Binding Author, StringFormat='by {0}'}"
+                                               FontSize="13"
+                                               TextColor="#666666"
+                                               LineBreakMode="TailTruncation"/>
+                                    </VerticalStackLayout>
+                                    <Frame CornerRadius="8"
+                                           HasShadow="False"
+                                           BorderColor="Transparent"
+                                           BackgroundColor="#005BBB"
+                                           Padding="8,4"
+                                           VerticalOptions="Start">
+                                        <Label Text="{Binding Status, StringFormat='{0}'}"
+                                               FontSize="11"
+                                               TextColor="#FFFFFF"
+                                               FontAttributes="Bold"/>
+                                    </Frame>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout Spacing="4">
+                                    <Label Text="{Binding Rating, Converter={StaticResource RatingToStars}}"
+                                           FontSize="14"
+                                           TextColor="#C88B00"
+                                           FontAttributes="Bold"/>
+                                    <Label Text="{Binding Rating, StringFormat='({0}/5)'}"
+                                           FontSize="12"
+                                           TextColor="#666666"/>
+                                </HorizontalStackLayout>
+
+                                <Label Text="{Binding Notes}"
+                                       FontSize="12"
+                                       TextColor="#555555"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="2"/>
+
+                                <HorizontalStackLayout Spacing="8">
+                                    <Button Text="Edit"
+                                            Clicked="OnEditClicked"
+                                            BackgroundColor="#005BBB"
+                                            TextColor="#FFFFFF"
+                                            CornerRadius="8"
+                                            Padding="12,8"
+                                            FontSize="13"
+                                            HorizontalOptions="FillAndExpand"/>
+                                    <Button Text="Delete"
+                                            Clicked="OnDeleteClicked"
+                                            BackgroundColor="#C62828"
+                                            TextColor="#FFFFFF"
+                                            CornerRadius="8"
+                                            Padding="12,8"
+                                            FontSize="13"
+                                            HorizontalOptions="FillAndExpand"/>
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="20"
+                                     Spacing="8"
+                                     HorizontalOptions="CenterAndExpand"
+                                     VerticalOptions="CenterAndExpand">
+                    <Label Text="📚"
+                           FontSize="48"
+                           HorizontalOptions="Center"/>
+                    <Label Text="No books yet"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#111"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Add your first book to get started!"
+                           FontSize="14"
+                           TextColor="#666"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
+</ContentPage>

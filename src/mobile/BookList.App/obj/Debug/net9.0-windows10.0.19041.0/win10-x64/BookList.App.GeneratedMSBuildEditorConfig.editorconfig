@@ -1,0 +1,79 @@
+is_global = true
+build_property.TargetFramework = net9.0-windows10.0.19041.0
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v9.0
+build_property.TargetPlatformMinVersion = 10.0.17763.0
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 9A19103F-16F7-4668-BE54-9A1E7A4F7556
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = BookList.App
+build_property.ProjectDir = C:\Users\julie\OneDrive\Bureaublad\FASE3___DEEL1\C#.NET\PROJECT\src\mobile\BookList.App\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.CsWinRTAotOptimizerEnabled = true
+build_property.CsWinRTAotExportsEnabled = 
+build_property.CsWinRTRcwFactoryFallbackGeneratorForceOptIn = 
+build_property.CsWinRTRcwFactoryFallbackGeneratorForceOptOut = 
+build_property.CsWinRTCcwLookupTableGeneratorEnabled = true
+build_property.CsWinRTMergeReferencedActivationFactories = 
+build_property.CsWinRTAotWarningLevel = 
+build_property.CsWinRTUseWindowsUIXamlProjections = false
+build_property.EffectiveAnalysisLevelStyle = 9.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/julie/OneDrive/Bureaublad/FASE3___DEEL1/C\#.NET/PROJECT/src/mobile/BookList.App/App.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = BookList.App.App.xaml
+build_metadata.AdditionalFiles.TargetPath = App.xaml
+build_metadata.AdditionalFiles.RelativePath = App.xaml
+
+[C:/Users/julie/OneDrive/Bureaublad/FASE3___DEEL1/C\#.NET/PROJECT/src/mobile/BookList.App/AppShell.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = BookList.App.AppShell.xaml
+build_metadata.AdditionalFiles.TargetPath = AppShell.xaml
+build_metadata.AdditionalFiles.RelativePath = AppShell.xaml
+
+[C:/Users/julie/OneDrive/Bureaublad/FASE3___DEEL1/C\#.NET/PROJECT/src/mobile/BookList.App/MainPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = BookList.App.MainPage.xaml
+build_metadata.AdditionalFiles.TargetPath = MainPage.xaml
+build_metadata.AdditionalFiles.RelativePath = MainPage.xaml
+
+[C:/Users/julie/OneDrive/Bureaublad/FASE3___DEEL1/C\#.NET/PROJECT/src/mobile/BookList.App/Pages/AddBookPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = BookList.App.Pages.AddBookPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\AddBookPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\AddBookPage.xaml
+
+[C:/Users/julie/OneDrive/Bureaublad/FASE3___DEEL1/C\#.NET/PROJECT/src/mobile/BookList.App/Pages/BookDetailPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = BookList.App.Pages.BookDetailPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\BookDetailPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\BookDetailPage.xaml
+
+[C:/Users/julie/OneDrive/Bureaublad/FASE3___DEEL1/C\#.NET/PROJECT/src/mobile/BookList.App/Pages/BooksPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = BookList.App.Pages.BooksPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\BooksPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\BooksPage.xaml
+
+[C:/Users/julie/OneDrive/Bureaublad/FASE3___DEEL1/C\#.NET/PROJECT/src/mobile/BookList.App/Pages/MyCollectionPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = BookList.App.Pages.MyCollectionPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\MyCollectionPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\MyCollectionPage.xaml
+
+[C:/Users/julie/OneDrive/Bureaublad/FASE3___DEEL1/C\#.NET/PROJECT/src/mobile/BookList.App/Resources/Styles/Colors.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = BookList.App.Resources.Styles.Colors.xaml
+build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Colors.xaml
+build_metadata.AdditionalFiles.RelativePath = Resources\Styles\Colors.xaml
+
+[C:/Users/julie/OneDrive/Bureaublad/FASE3___DEEL1/C\#.NET/PROJECT/src/mobile/BookList.App/Resources/Styles/Styles.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = BookList.App.Resources.Styles.Styles.xaml
+build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Styles.xaml
+build_metadata.AdditionalFiles.RelativePath = Resources\Styles\Styles.xaml

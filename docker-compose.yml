@@ -1,0 +1,31 @@
+version: "3.8"
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: bookadmin
+      MYSQL_DATABASE: booklistmanager
+    ports:
+      - "3306:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pbookadmin"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  api:
+    build:
+      context: ./src/api/BookList.Api
+      dockerfile: Dockerfile
+    environment:
+      ASPNETCORE_URLS: http://0.0.0.0:5000;http://0.0.0.0:5001
+      ConnectionStrings__Default: server=db;port=3306;database=booklistmanager;user=root;password=bookadmin
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "5000:5000"
+      - "5001:5001"
+volumes:
+  dbdata:
